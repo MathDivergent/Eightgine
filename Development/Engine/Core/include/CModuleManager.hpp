@@ -5,10 +5,10 @@
 #include <list> // list
 #include <memory> // unique_ptr
 
-#define EIGHTGINE_MODULE_FACTORY(tModuleType) \
+#define EIGHTGINE_MODULE_FACTORY(ModuleT) \
     extern "C" EIGHTGINE_API CModuleInterface* ModuleFactory() \
     { \
-        return new tModuleType; \
+        return new ModuleT; \
     }
 
 struct CModuleInterface;

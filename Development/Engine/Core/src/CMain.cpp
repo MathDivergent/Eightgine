@@ -131,9 +131,11 @@ int CMain::Execute([[maybe_unused]] int iArgumentCount, [[maybe_unused]] char** 
         // TODO: should be from ini or json
         std::vector<std::string> const cPlugInModuleNames =
         {
+            #if EIGHTGINE_WITH_EDITOR
             "EightmoryTests",
             "EightserTests",
             "EightreflTests",
+            #endif // EIGHTGINE_WITH_EDITOR
             "Game" // TODO: should be unloaded
         };
 

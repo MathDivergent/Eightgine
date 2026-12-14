@@ -3,14 +3,14 @@
 
 #include <memory> // unique_ptr
 
-#define EIGHTGINE_REGISTER_PLATFORM(tPlatformImplementationType) \
-    struct tPlatformImplementationType##Register \
+#define EIGHTGINE_REGISTER_PLATFORM(PlatformImplementationT) \
+    struct PlatformImplementationT##Register \
     { \
-        tPlatformImplementationType##Register() \
+        PlatformImplementationT##Register() \
         { \
-            PPlatform::RegisterPlatform(new tPlatformImplementationType()); \
+            PPlatform::RegisterPlatform(new PlatformImplementationT()); \
         } \
-    } xx##tPlatformImplementationType##Register;
+    } xx##PlatformImplementationT##Register;
 
 
 struct PModuleControllerInterface;

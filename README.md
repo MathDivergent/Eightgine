@@ -247,188 +247,174 @@ There is no shared formatter file in the repository. Follow the style of nearby 
 - Write comments only when they add useful information.
 </details>
 
-## Modules and Classes (TODO: retranslate from original)
-
-Open a module to see its class roles. **Planned** means the class is part of the design, not part of the current API. Module entry classes exist in the source, but most have empty startup and shutdown methods.
+## Modules and Classes
 
 <details>
-<summary>Platform</summary>
+<summary>Platform - Is an abstraction of platform-dependent code for the kernel. Contains native OS calls.</summary>
 
-- `PPlatform` stores the active platform implementations. **Current**
-- `PModuleControllerInterface` loads libraries and finds their symbols. **Current**
-- `PFileSystemInterface` provides paths to modules, plugins, and resources. **Current**
+- PPlatform - Provides access to platform-independent code.
+- PModuleControllerInterface - Designed to perform operations of loading and unloading modules.
+- PFileSystemInterface - Designed to work with the file system.
 
-Default implementations are under `Platform/override/{Windows,Linux,macOS}`. A custom platform must implement the same interfaces.
 </details>
 
 <details>
-<summary>Core</summary>
+<summary>Core - Includes basic elements of the engine that are used in other subsystems, as well as in the game itself.</summary>
 
-- `CMain` starts and stops the current runtime. A full game loop is **planned**.
-- `CEngine` is the context passed to modules. It is empty today.
-- `CModuleInterface` defines module startup and shutdown. **Current**
-- `CModuleManager` stores module objects and names the module factory. Full lifecycle control is **planned**.
-- `CTime` provides time and tick settings. **Planned**
-- `CVector` provides common vector math. **Planned**
-- `CObject` is the base part of a game object. **Planned**
-- `CSpace` owns worlds and shared services. **Planned**
-- `CWorld` groups locations. **Planned**
-- `CLocation` holds game objects and a viewport. **Planned**
-- `CViewport` defines the area shown by a camera. **Planned**
-- `CCamera` defines the view and projection. **Planned**
-- `CWindow` holds one or more viewports. **Planned**
-- `CTransform` groups position, rotation, and scale. **Planned**
-- `SPosition`, `SRotation`, and `SScale` store transform values. **Planned**
-- `CPolygon` stores a closed shape made from points. **Planned**
-- `CMath` holds math functions used by the engine. **Planned**
-- `CResourceManager` loads and shares resources. **Planned**
-- `CEventManager` sends input and game events. **Planned**
-- `CMemoryManager` provides engine memory tools. **Planned**
-- `CReflection` connects type data to tools and serialization. Reflection is now provided by `Eightrefl`; an engine layer is **planned**.
-- `CSerialization` defines engine save and load work. Serialization is now provided by `Eightser`; an engine layer is **planned**.
-- `CObjectSchema` describes data that can be saved or sent. **Planned**
-- `CWorkerThread` runs work in the background. **Planned**
-- `CThreadTask` is one unit of work for a worker pool. **Planned**
-- `CThreadPoolManager` owns worker pools and schedules work. **Planned**
+- CMain - Describes the logic of the main engine loop.
+- CTime - Allows you to get basic time information, adjust the frame rate, etc.
+- CVector - A mathematical unit describing the displacement, scaling, rotation of an object in space.
+- CObject - The minimum composite unit in space.
+- CSpace - Is the game space, consists of worlds. All active worlds are processed.
+- CWorld - Is a container for locations. Can be in plural quantity, and also in activated and deactivated state. Handles all active locations.
+- CLocation - Is a basic unit for storing game objects, includes a viewport. Can be in plural quantity, and also in activated and deactivated state. Handles all active game objects.
+- CViewport - Displays everything that the camera sees, that is, is responsible for where we see with the camera. Can be in plural quantity, that is, a viewport-camera pair.
+- CCamera - Determines the position of the camera, projection and perspective, that is, is responsible for how we see with the camera.
+- CWindow - Is a container of displayed viewports. Can be in plural quantity.
+- CTransform - A mathematical unit combining the position, rotation, and scale of an object.
+- SPosition - Mathematical unit responsible for the position of an object in space.
+- SRotation - Mathematical unit responsible for the rotation of an object.
+- SScale - Mathematical unit responsible for the scaling of an object.
+- CPolygon - A closed chain of points describing the shape of an object.
+- CMath - Consists of a set of mathematical functions, algorithms and operations that work with mathematical units.
+- CResourceManager - Responsible for loading game resources, distributing them between worlds and locations.
+- CEventManager - Handles all incoming events, such as input, in-engine and in-game events.
+- CMemoryManager - Responsible for managing process memory.
+- CReflection - Responsible for code reflection. Used for metainformation, serialization, editor, console.
+- CSerialization - Responsible for serialization/deserialization of data. Used for storing data, for network packets, streaming.
+- CObjectSchema - Is a serializable object. Used for marking an object, transmitting over the network.
+- CWorkerThread - Provides the functionality of the execution thread.
+- CThreadTask - A task for a pool thread. Can be in multiple quantities.
+- CThreadPoolManager - Manages thread pools. Provides the ability to manage threads, task priority.
+- CModuleManager - Responsible for registration, initialization, execution, cleaning, unloading modules.
+
 </details>
 
 <details>
-<summary>Renderer</summary>
+<summary>Renderer - Contains classes for working with graphics.</summary>
 
-- `RRendererModule` is the current module entry class.
-- `RTexture` wraps a texture and its settings. **Planned**
-- `RSprite` draws the visual part of an object. **Planned**
-- `RSpriteComposite` groups sprites and controls their order. **Planned**
-- `RRenderTarget` is a surface for drawing. **Planned**
-- `RPostProcessManager` changes the finished image, for example its color. **Planned**
-- `RRendererManager` manages drawing for windows and viewports. **Planned**
+- RTexture - A wrapper over a raw texture. Provides functionality for customizing textures.
+- RSprite - Defines the visual component of an object in space.
+- RSpriteComposite - Describes a stack of sprites for drawing. Used to control visibility.
+- RRenderTarget - Describes the drawing canvas.
+- RPostProcessManager - Provides functionality for working with a finished frame. Used for color correction, anti-aliasing, blurring.
+- RRendererManager - Manages drawing windows and canvases.
+
 </details>
 
 <details>
-<summary>Audio</summary>
+<summary>Audio - Contains classes for working with audio.</summary>
 
-- `AAudioModule` is the current module entry class.
-- `AAudio` stores loaded audio and playback settings. **Planned**
-- `ASound` is one sound that can have a world position. **Planned**
-- `AMusic` controls music playback. **Planned**
-- `AAudioManager` manages active sounds and music. **Planned**
+- AAudio - Wrapper over raw audio. Provides functionality for setting up audio.
+- ASound - Describes sound in space.
+- AMusic - Describes music in space.
+- AAudioManager - Manages activated audio.
+
 </details>
 
 <details>
-<summary>Input</summary>
+<summary>Input - Contains classes for handling peripheral events.</summary>
 
-- `IInputModule` is the current module entry class.
-- `IMouseInput` reads mouse position, buttons, and events. **Planned**
-- `IKeyboardInput` reads keys and key events. **Planned**
-- `IJoystickInput` reads joystick or gamepad state. **Planned**
-- `IInputManager` manages input devices and sends their events. **Planned**
+- IMouseInput - Wrapper for handling mouse input events.
+- IKeyboardInput - Wrapper for handling keyboard input events.
+- IJoystickInput - Wrapper for handling joystick input events.
+- IInputManager - Manages activated inputs.
+
 </details>
 
 <details>
-<summary>Physics</summary>
+<summary>Physics - Contains classes for programming physics.</summary>
 
-- `PPhysicsModule` is the current module entry class.
-- `PMovementPhysics` handles movement and collision checks. **Planned**
-- `PDynamicPhysics` updates moving physical bodies. **Planned**
-- `PCollider` describes an object's collision shape. **Planned**
-- `PRayCast` checks a line through the scene. **Planned**
+- PMovementPhysics - Physics of moving objects.
+- PDynamicPhysics - Physics of dynamic objects.
+- PCollider - Describes a closed shape in space.
+- PRayCast - Describes a ray (line) in space.
+
 </details>
 
 <details>
-<summary>Scripting</summary>
+<summary>Scripting - Contains classes for programming state, behavior, scripts.</summary>
 
-- `SScriptingModule` is the current module entry class.
-- `SStateMachine` manages a set of states. **Planned**
-- `SExecutionTree` runs a tree of actions or decisions. **Planned**
-- `SScriptableObject` gives an object script-based behavior. **Planned**
-- `SScriptingContext` gives a script access to data and services. **Planned**
-- Script language and runtime are still open choices.
+- SStateMachine - Describes a stack-based state machine.
+- SExecutionTree - Describes the execution tree. Has similar functionality to the behavior tree.
+- SScriptableObject - Provides functionality for scripting objects using Lua, ChaiScript, Python, and others.
+- SScriptingContext - Describes the context of a scriptable object.
+
 </details>
 
 <details>
-<summary>Objects</summary>
+<summary>Objects - Contains classes for programming and developing game objects.</summary>
 
-- `OObjectsModule` is the current module entry class.
-- `OObjectComponent` is a piece of data or behavior on an object. **Planned**
-- `OStaticObject` is not moved by dynamic physics. **Planned**
-- `OKinematicObject` is moved by game logic. **Planned**
-- `ODynamicObject` is moved by physics. **Planned**
-- `ObjectTemplate` describes how to create a configured object. **Planned**
-- `ObjectModel` provides a setup that can be copied. **Planned**
+- OObjectComponent - Describes an object component.
+- OStaticObject - Describes a static object in space.
+- OKinematicObject - Describes a controlled object in space.
+- ODynamicObject - Describes a dynamic object in space.
+
 </details>
 
 <details>
-<summary>Lighting</summary>
+<summary>Lighting - Contains classes for programming and developing lighting.</summary>
 
-- `LLightingModule` is the current module entry class.
-- `LStaticLight` describes a light with fixed settings. **Planned**
-- `LDynamicLight` describes a light that can change during play. **Planned**
-- `LShadow` describes shadow data. **Planned**
-- `LLightingEditor` provides lighting tools. **Planned**
-- `LShadowingEditor` provides shadow tools. **Planned**
+- LStaticLight - Describes a static light source.
+- LDynamicLight - Describes a dynamic light source.
+- LShadow - Describes a shadow in space.
+- LLightingEditor - Provides functionality for creating lighting.
+- LShadowingEditor - Provides functionality for creating shadows.
+
 </details>
 
 <details>
-<summary>Animations</summary>
+<summary>Animations - Contains classes for programming and developing animations.</summary>
 
-- `AAnimationsModule` is the current module entry class.
-- `ABaseAnimation` provides shared animation state and playback. **Planned**
-- `ASpriteAnimation` plays sprite frames. **Planned**
-- `ASkeletalAnimation` updates a skeleton. **Planned**
-- `AAnimationEditor` provides animation tools. **Planned**
+- AAnimationBase - Provides basic functionality for animation.
+- ASpriteAnimation - Describes sprite animation.
+- ASkeletalAnimation - Describes skeletal animation.
+- AAnimationEditor - Provides functionality for creating animations.
 
-The base class was also called `AAnimationBase` in earlier notes. The final name is open.
 </details>
 
 <details>
-<summary>Particles</summary>
+<summary>Particles - Contains classes for programming and developing particles.</summary>
 
-- `PParticlesModule` is the current module entry class.
-- `PParticlesBase` provides shared particle behavior. **Planned**
-- `PParticlesEditor` provides particle tools. **Planned**
+- PParticlesBase - Provides basic functionality for defining particles.
+- PParticlesEditor - Provides functionality for creating particles.
+
 </details>
 
 <details>
-<summary>Networking</summary>
+<summary>Network - Contains classes for network programming.</summary>
 
-- `NNetworkModule` is the current module entry class.
-- `NConnectionBase` stores shared connection state. **Planned**
-- `NServer` receives client input and sends game updates. **Planned**
-- `NClient` sends input and receives game updates. **Planned**
-- `NRemoteProcedureCall` describes a call sent over the network. **Planned**
-- `NNetworkManager` manages connections and messages. **Planned**
+- NConnectionBase - Provides basic functionality for network programming.
+- NServer - Provides functionality for the server side.
+- NClient - Provides functionality for the client side.
+- NRemoteProcedureCall - Provides functionality for remote calling.
+- NNetworkManager - Manages network communication.
 
-For network games, the planned model is server authority. Single-player games do not need to use networking.
 </details>
 
 <details>
-<summary>Interactive UI</summary>
+<summary>Interactive</summary>
 
-- `IInteractiveModule` is the current module entry class.
-- `GBase` is the common UI object. **Planned; name is open**
-- `GButton` is a clickable control. **Planned**
-- `GSliderBlock` is the slider track or container. **Planned**
-- `GSliderBar` is the movable slider handle. **Planned**
-- `GCheckButton` is a toggle control. **Planned**
-- `GRadioButton` is one choice in a group. **Planned**
-- `GBox` and `GLayout` are possible container and layout types. **Open**
-- `GTextBox` shows text. **Planned**
-- `GTextField` accepts text input. **Planned**
-- `GPanel` groups UI content. **Planned**
-- `GImage` shows an image. **Planned**
+- IInteractiveBase - Describes a graphical interface object.
+- IButton - Describes a clickable object.
+- ISliderBlock - Describes a scrollable block.
+- ISliderBar - Describes a scrollable slider.
+- ICheckButton - Describes a check button.
+- IRadioButton - Describes a radio button.
+- ITextBox - Describes a text object.
+- ITextField - Describes a text input object.
+- IPanel - Describes a moveable interface object.
+- IImage - Describes a rendered object.
 
-UI should use object composition where possible. Candidate templates include buttons, sliders, panels, text boxes, text fields, and images. Events such as click, focus, move, scroll, and value change should match each control's behavior.
 </details>
 
 <details>
 <summary>Editor</summary>
 
-- `EEditorModule` is the current module entry class.
-- `EDebugDrawUtility` draws debug shapes and lines. **Planned**
-- `EDetailsPanel` shows the selected object's data and components. **Planned**
-- `EObjectHierarchy` shows objects and their parent-child links. **Planned**
-- `EResourcesBrowser` shows and sorts project resources. **Planned**
-- `ELocationEditor` creates and edits locations. **Planned**
+- EDrawUtility - Provides functionality for rendering editor elements.
+- EDetailsPanel - A panel that includes properties and components of objects.
+- EObjectHierarchy - Describes the hierarchy of objects in space.
+- EResourcesBrowser - Provides functionality for structuring and displaying resources.
+- ELocationEditor - Provides functionality for editing locations.
 
-`EDrawUtility` is an earlier name for `EDebugDrawUtility`.
 </details>

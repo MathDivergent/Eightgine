@@ -9,7 +9,7 @@
 
 Eightgine is a modular C++20 game engine. This guide shows the project layout, the main design rules, and the planned role of each key class. Names marked **planned** describe the design; they are not ready-to-use APIs.
 
-Latest stable version: [0.4.0](https://github.com/MathDivergent/Eightgine/releases).
+Latest stable version: [0.5.0](https://github.com/MathDivergent/Eightgine/releases).
 
 ## Project Layout
 
